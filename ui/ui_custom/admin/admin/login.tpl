@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/css/dimensi/color-1.css">
     <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/css/dimensi/style.css">
     <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/css/dimensi/responsive.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/styles/admin.css?v=1.7.0">
+    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/styles/admin.css?v=1.8.0">
 </head>
 <body class="admin-login-page">
     <div class="container-fluid p-0">
@@ -66,7 +66,7 @@
 
                                 <div class="form-group mb-0">
                                     <div class="text-end mt-3">
-                                        <button class="btn btn-primary btn-block w-100 dimensi-login-submit" type="submit" id="submitBtn">
+                                        <button class="dimensi-login-submit" type="submit" id="submitBtn" style="display:block!important;width:100%!important;min-height:44px!important;padding:10px 15px!important;border:1px solid #7366ff!important;border-radius:5px!important;background:#7366ff!important;background-color:#7366ff!important;color:#ffffff!important;font-family:Rubik,sans-serif!important;font-size:14px!important;font-weight:500!important;line-height:1.5!important;opacity:1!important;visibility:visible!important;cursor:pointer!important;">
                                             <span id="btnText">{Lang::T('Sign in')}</span>
                                         </button>
                                     </div>
