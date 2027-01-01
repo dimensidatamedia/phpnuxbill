@@ -594,3 +594,36 @@ body.admin-login-page .login-card .login-main .theme-form .show-hide button {
   font-family: Rubik, sans-serif;
   font-size: 13px;
 }
+
+
+/* 12. Hard override vendor theme rules that were whitening the login submit button. */
+body.admin-login-page form#adminLoginForm button#submitBtn.dimensi-login-submit,
+body.admin-login-page form#adminLoginForm button#submitBtn.dimensi-login-submit.btn,
+body.admin-login-page form#adminLoginForm button#submitBtn.dimensi-login-submit.btn-primary {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  display: block !important;
+  width: 100% !important;
+  min-height: 44px !important;
+  border: 1px solid #7366ff !important;
+  background-color: #7366ff !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  box-shadow: none !important;
+}
+body.admin-login-page form#adminLoginForm button#submitBtn.dimensi-login-submit span {
+  display: inline !important;
+  color: #ffffff !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+body.admin-login-page form#adminLoginForm button#submitBtn.dimensi-login-submit:hover,
+body.admin-login-page form#adminLoginForm button#submitBtn.dimensi-login-submit:focus,
+body.admin-login-page form#adminLoginForm button#submitBtn.dimensi-login-submit:active {
+  border-color: #5b4df0 !important;
+  background-color: #5b4df0 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+}
