@@ -492,3 +492,105 @@ body.admin-login-page .login-card .logo img {
   font-weight: 100 900;
   font-display: swap;
 }
+
+
+/* 11. Login form controls and submit button — match Dimensi adminpanel theme */
+body.admin-login-page .login-card .login-main .theme-form .form-group {
+  margin-bottom: 10px;
+  position: relative;
+}
+body.admin-login-page .login-card .login-main .theme-form .form-control,
+body.admin-login-page .login-card .login-main .theme-form input.form-control {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 46px;
+  padding: 12px 10px;
+  border: 1px solid #efefef;
+  border-radius: 4px;
+  background-color: #f3f3ff;
+  color: #898989;
+  font-family: Rubik, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  box-shadow: none;
+  transition: all .3s ease;
+}
+body.admin-login-page .login-card .login-main .theme-form .form-control::placeholder {
+  color: #999;
+  font-size: 14px;
+  letter-spacing: 1px;
+  font-weight: 300;
+  opacity: 1;
+}
+body.admin-login-page .login-card .login-main .theme-form .form-control:hover,
+body.admin-login-page .login-card .login-main .theme-form .form-control:focus {
+  border: 1px solid #b9c1cc;
+  background-color: #f3f3ff;
+  color: #898989;
+  outline: 0;
+  box-shadow: none !important;
+}
+body.admin-login-page .login-card .login-main .theme-form .col-form-label {
+  display: inline-block;
+  margin-bottom: 5px;
+  padding-top: 0;
+  padding-bottom: 0;
+  color: #242934;
+  font-family: Rubik, sans-serif;
+  font-size: 15px;
+  letter-spacing: .4px;
+}
+body.admin-login-page .login-card .login-main .theme-form .dimensi-login-submit {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 15px;
+  border: 1px solid #7366ff !important;
+  border-radius: 5px;
+  background: #7366ff !important;
+  color: #fff !important;
+  font-family: Rubik, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: none;
+}
+body.admin-login-page .login-card .login-main .theme-form .dimensi-login-submit:hover,
+body.admin-login-page .login-card .login-main .theme-form .dimensi-login-submit:focus {
+  border-color: #5b4df0 !important;
+  background: #5b4df0 !important;
+  color: #fff !important;
+}
+body.admin-login-page .login-card .login-main .theme-form .dimensi-login-submit:disabled {
+  opacity: .75 !important;
+  cursor: wait;
+}
+body.admin-login-page .login-card .login-main .theme-form .text-end.mt-3 {
+  display: block;
+  width: 100%;
+  margin-top: 16px !important;
+}
+body.admin-login-page .login-card .login-main .theme-form .show-hide {
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+}
+body.admin-login-page .login-card .login-main .theme-form .show-hide button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 30px;
+  color: #7366ff;
+  font-family: Rubik, sans-serif;
+  font-size: 13px;
+}
