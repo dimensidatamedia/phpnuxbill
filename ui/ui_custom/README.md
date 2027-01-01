@@ -4,9 +4,11 @@ Folder ini adalah override template Smarty PHPNuxBill. Template di sini memiliki
 
 ## Status implementasi
 
+- `admin/header.tpl`: mempertahankan header, pencarian, menu, hak akses, dan navigasi asli PHPNuxBill; menambahkan gaya Dimensi Admin pada topbar dan sidebar.
 - `admin/dashboard.tpl`: dashboard admin dengan lapisan visual Dimensi Admin.
-- Data widget, pengaturan posisi dashboard, route, autentikasi, dan controller tetap memakai PHPNuxBill.
-- Template bawaan tidak dihapus atau diubah.
+- Semua route, data widget, pengaturan posisi dashboard, autentikasi, controller, dan logika billing tetap milik PHPNuxBill.
+- Header bawaan dimuat eksplisit melalui resource Smarty `default:`; template bawaan tidak dihapus atau diubah.
+- Tidak ada aset template pihak ketiga yang disalin pada tahap ini.
 
 ## Menambahkan halaman
 
@@ -16,4 +18,4 @@ Jangan menyalin controller atau mengubah proses billing hanya untuk mengganti ta
 
 ## Sumber desain
 
-Arah visual mengacu pada template adminpanel di https://github.com/dimensidatamedia/dimensi-template/tree/main/adminpanel. Integrasi dilakukan bertahap; aset yang lisensinya belum diverifikasi tidak disalin.
+Arah visual mengacu pada template adminpanel di https://github.com/dimensidatamedia/dimensi-template/tree/main/adminpanel. Implementasi dilakukan bertahap dengan menjaga navigasi dan fitur PHPNuxBill tetap berfungsi. Periksa lisensi aset sebelum menyalin file dari template sumber.
