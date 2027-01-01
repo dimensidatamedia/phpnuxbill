@@ -245,12 +245,10 @@ body.dark-mode .content-wrapper,body.dark-mode .right-side{background:var(--dm-p
 
 /* Dimensi Admin — dashboard layer. Core controllers and widget data remain untouched. */
 :root{--da-bg:#f5f7fb;--da-card:#fff;--da-ink:#172033;--da-muted:#718096;--da-line:#e7ebf2;--da-accent:#5b5ce2;--da-radius:16px}
-body{background:var(--da-bg)}
-.content-wrapper,.right-side{background:var(--da-bg)}
 .content-header{padding-top:24px}
 .content-header h1{font-size:25px;font-weight:750;color:var(--da-ink);letter-spacing:-.5px}
 .content-header small{color:var(--da-muted)}
-.content{padding:18px 24px 32px}
+.content.da-dashboard{padding:18px 24px 32px}
 .da-welcome{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;margin:0 0 22px;background:linear-gradient(120deg,#24265f,#5658d9);border-radius:var(--da-radius);color:#fff;box-shadow:0 12px 28px rgba(53,55,145,.16)}
 .da-welcome h2{margin:0 0 6px;font-size:22px;font-weight:750;color:#fff}
 .da-welcome p{margin:0;color:rgba(255,255,255,.76);font-size:13px}
@@ -269,5 +267,5 @@ body{background:var(--da-bg)}
 .dash-block .small-box h3{font-weight:750}
 .dash-block table{border-collapse:separate;border-spacing:0}
 .dash-block table thead th{background:#f8f9fc;color:#69758a;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
-@media(max-width:767px){.content{padding:14px}.da-welcome{padding:18px;align-items:flex-start}.da-welcome h2{font-size:19px}.da-welcome .da-mark{display:none}}
+@media(max-width:767px){.content.da-dashboard{padding:14px}.da-welcome{padding:18px;align-items:flex-start}.da-welcome h2{font-size:19px}.da-welcome .da-mark{display:none}}
 
