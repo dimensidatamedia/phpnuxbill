@@ -10,13 +10,13 @@
     <link rel="manifest" href="{$_manifest_admin}">
     {include file="theme-color.tpl"}
     {include file="sw-register.tpl"}
-    <link rel="stylesheet" href="{$app_url}/ui/ui/styles/fontawesome.css">
+    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/css/fontawesome.css">
     <!-- Original Dimensi adminpanel theme assets -->
     <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/css/dimensi/bootstrap.css">
     <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/css/dimensi/color-1.css">
     <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/css/dimensi/style.css">
     <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/css/dimensi/responsive.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/styles/admin.css?v=1.6.0">
+    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/styles/admin.css?v=1.7.0">
 </head>
 <body class="admin-login-page">
     <div class="container-fluid p-0">
