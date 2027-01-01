@@ -18,4 +18,5 @@
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/scrollbar.css">
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/animate.css">
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/phpnuxbill.css">
+<script src="{$app_url}/ui/ui_custom/admin/assets/js/chart/chartjs/chart.min.js"></script>
 </head>
