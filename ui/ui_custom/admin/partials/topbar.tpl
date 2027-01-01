@@ -4,7 +4,7 @@
             <div class="form-group w-100">
                 <div class="Typeahead Typeahead--twitterUsers">
                     <div class="u-posRelative">
-                        <input class="demo-input Typeahead-input form-control-plaintext w-100" type="text" placeholder="Search Cuba .." name="q" title="" autofocus>
+                        <input class="demo-input Typeahead-input form-control-plaintext w-100" type="text" placeholder="Cari menu atau halaman..." name="q" title="" autofocus>
                         <div class="spinner-border Typeahead-spinner" role="status"><span class="sr-only">Loading...</span></div><i class="close-search" data-feather="x"></i>
                     </div>
                     <div class="Typeahead-menu"></div>
@@ -18,10 +18,10 @@
         <div class="left-header col-xxl-5 col-xl-6 col-lg-5 col-md-4 col-sm-3 p-0">
             <div class="notification-slider">
                 <div class="d-flex h-100"> <img src="{$app_url}/ui/ui_custom/admin/assets/images/giftools.gif" alt="gif">
-                    <h6 class="mb-0 f-w-400"><span class="font-primary">Don't Miss Out! </span><span class="f-light">Out new update has been release.</span></h6><i class="icon-arrow-top-right f-light"></i>
+                    <h6 class="mb-0 f-w-400"><span class="font-primary"></span><span class="f-light">Selamat datang di panel administrasi Dimensi Data Media.</span></h6><i class="icon-arrow-top-right f-light"></i>
                 </div>
                 <div class="d-flex h-100"><img src="{$app_url}/ui/ui_custom/admin/assets/images/giftools.gif" alt="gif">
-                    <h6 class="mb-0 f-w-400"><span class="f-light">Something you love is now on sale! </span></h6><a class="ms-1" href="https://1.envato.market/3GVzd" target="_blank">Buy now !</a>
+                    <h6 class="mb-0 f-w-400"><span class="f-light"></span></h6>
                 </div>
             </div>
         </div>

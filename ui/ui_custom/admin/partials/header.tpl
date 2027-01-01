@@ -17,4 +17,5 @@
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/slick-theme.css">
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/scrollbar.css">
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/animate.css">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/phpnuxbill.css">\n</head>
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/phpnuxbill.css">
+</head>
