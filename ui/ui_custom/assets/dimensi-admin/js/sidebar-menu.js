@@ -4,10 +4,8 @@ $(".toggle-nav").click(function () {
 $(".mobile-back").click(function () {
     $('#sidebar-links .nav-menu').css("left", "-410px");
 });
-$(".page-wrapper").attr("class", "page-wrapper " + localStorage.getItem('page-wrapper'));
-if (localStorage.getItem("page-wrapper") === null) {
-    $(".page-wrapper").addClass("compact-wrapper");
-}
+// Keep the PHPNuxBill admin panel on the Dimensi vertical sidebar layout.
+$(".page-wrapper").attr("class", "page-wrapper compact-wrapper");
 
 // left sidebar and vertical menu
 if ($('#pageWrapper').hasClass('compact-wrapper')) {
