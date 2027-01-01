@@ -344,6 +344,7 @@ if(current.indexOf(link) != -1){
 const pinTitle = document.querySelector(".pin-title");
 let pinIcon = document.querySelectorAll(".sidebar-list .fa-thumb-tack");
 function togglePinnedName() {
+  if (!pinTitle) return;
   if (document.getElementsByClassName("pined").length) {
     if (!pinTitle.classList.contains("show")) pinTitle.classList.add("show");
   } else {
@@ -380,18 +381,12 @@ pinIcon.forEach((item, index) => {
     var elem = item;
     var topPos = elem.offsetTop;
     togglePinnedName();
-    if (item.parentElement.parentElement.classList.contains("pined")) {
-      scrollTo(
-        document.getElementsByClassName("simplebar-content-wrapper")[0],
-        topPos - 30,
-        600
-      );
-    } else {
-      scrollTo(
-        document.getElementsByClassName("simplebar-content-wrapper")[0],
-        elem.parentNode.offsetTop - 30,
-        600
-      );
+    var scrollContainer = document.querySelector(".simplebar-content-wrapper");
+    if (scrollContainer) {
+      var targetPosition = item.parentElement.parentElement.classList.contains("pined")
+        ? topPos - 30
+        : elem.parentNode.offsetTop - 30;
+      scrollTo(scrollContainer, targetPosition, 600);
     }
   });
 
