@@ -31183,7 +31183,6 @@ button[data-toggle=dropdown]:hover ~ .dropdown-menu {
 }
 .page-wrapper.compact-wrapper .page-body-wrapper div.sidebar-wrapper .sidebar-main .sidebar-links {
   height: calc(100vh - 115px);
-  left: -300px;
   z-index: 99;
   transition: color 1s ease;
   overflow: auto;
