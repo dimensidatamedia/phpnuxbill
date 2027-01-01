@@ -280,7 +280,7 @@ body.dark-mode .content-wrapper,body.dark-mode .right-side{background:var(--dm-p
   align-items: center;
   justify-content: center;
   margin: 0 auto;
-  background: url("../assets/images/dimensi/login_bg.jpg");
+  background: url("../images/login_bg.jpg");
   background-position: center;
   padding: 30px 12px;
 }
@@ -449,7 +449,7 @@ body.admin-login-page .login-card {
   width: 100%;
   max-width: none;
   min-height: 100vh;
-  background-image: url("../assets/images/dimensi/login_bg.jpg");
+  background-image: url("../images/login_bg.jpg");
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -480,14 +480,14 @@ body.admin-login-page .login-card .logo img {
 /* Self-hosted fonts copied from Google Fonts repository. */
 @font-face {
   font-family: "Rubik";
-  src: url("../assets/fonts/dimensi/Rubik[wght].ttf") format("truetype");
+  src: url("../fonts/Rubik[wght].ttf") format("truetype");
   font-style: normal;
   font-weight: 300 900;
   font-display: swap;
 }
 @font-face {
   font-family: "Roboto";
-  src: url("../assets/fonts/dimensi/Roboto[wdth,wght].ttf") format("truetype");
+  src: url("../fonts/Roboto[wdth,wght].ttf") format("truetype");
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;

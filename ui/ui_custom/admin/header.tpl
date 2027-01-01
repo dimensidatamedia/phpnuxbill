@@ -50,7 +50,7 @@
             }
         })();
     </script>
-    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/styles/admin.css?v=1.0.2">
+    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/admin.css?v=1.0.2">
 </head>
 
 <body class="hold-transition modern-skin-dark as-chrome sidebar-mini {if $_kolaps}sidebar-collapse{/if}">

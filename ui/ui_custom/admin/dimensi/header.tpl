@@ -7,14 +7,14 @@
 <meta name="description" content="Dimensi Data Media Admin Panel">
 <meta name="theme-color" content="#ffffff">
 <title>Dashboard | {$_c['CompanyName']|default:'Dimensi Data Media'|escape}</title>
-<link rel="icon" href="{$app_url}/ui/ui_custom/assets/dimensi-admin/images/favicon.png" type="image/png">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/dimensi-admin/css/vendors/bootstrap.css">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/css/fontawesome.css">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/dimensi-admin/css/color-1.css">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/dimensi-admin/css/style.css">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/dimensi-admin/css/responsive.css">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/dimensi-admin/css/vendors/slick.css">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/dimensi-admin/css/vendors/slick-theme.css">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/dimensi-admin/css/vendors/scrollbar.css">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/dimensi-admin/css/vendors/animate.css">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/phpnuxbill/styles.css">\n</head>
+<link rel="icon" href="{$app_url}/ui/ui_custom/admin/assets/images/favicon.png" type="image/png">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/bootstrap.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/fontawesome.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/color-1.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/style.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/responsive.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/slick.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/slick-theme.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/scrollbar.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/animate.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/phpnuxbill.css">\n</head>

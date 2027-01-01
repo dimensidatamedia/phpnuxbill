@@ -10,13 +10,13 @@
     <link rel="manifest" href="{$_manifest_admin}">
     {include file="theme-color.tpl"}
     {include file="sw-register.tpl"}
-    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/css/fontawesome.css">
+    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/fontawesome.css">
     <!-- Original Dimensi adminpanel theme assets -->
-    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/css/dimensi/bootstrap.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/css/dimensi/color-1.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/css/dimensi/style.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/css/dimensi/responsive.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/styles/admin.css?v=1.8.0">
+    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/bootstrap.css">
+    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/color-1.css">
+    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/style.css">
+    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/responsive.css">
+    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/admin.css?v=1.8.0">
 </head>
 <body class="admin-login-page">
     <div class="container-fluid p-0">
@@ -26,7 +26,7 @@
                     <div>
                         <div>
                             <a class="logo" href="{Text::url('login')}" aria-label="{$_c['CompanyName']}">
-                                <img class="img-fluid" src="{$app_url}/ui/ui_custom/assets/images/dimensi/logo.png" alt="{$_c['CompanyName']}">
+                                <img class="img-fluid" src="{$app_url}/ui/ui_custom/admin/assets/images/logo.png" alt="{$_c['CompanyName']}">
                             </a>
                         </div>
                         <div class="login-main">
