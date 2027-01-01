@@ -17,4 +17,4 @@
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/dimensi-admin/css/vendors/slick-theme.css">
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/dimensi-admin/css/vendors/scrollbar.css">
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/dimensi-admin/css/vendors/animate.css">
-</head>
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/phpnuxbill/styles.css">\n</head>
