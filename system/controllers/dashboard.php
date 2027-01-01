@@ -176,7 +176,7 @@ if ($config['dashboard_type'] === 'dynamic') {
     $ui->assign('dash_cards', $dashCards);
     $ui->assign('dash_order', DashboardLayout::blockOrder(DashboardLayout::load('blocks', $admin['id']), $dashCards));
     run_hook('view_dashboard'); #HOOK
-    $ui->display('admin/dashboard-new.tpl');
+    $ui->display('admin/dashboard.tpl');
 } else {
     $computeWidgets = function () use ($WIDGET_PATH, $tipeUser) {
         $widgets = ORM::for_table('tbl_widgets')->where("enabled", 1)->where('user', $tipeUser)->order_by_asc("orders")->findArray();
