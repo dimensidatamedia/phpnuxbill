@@ -3,7 +3,7 @@
 <div class="container-fluid p-0">
     <div class="row m-0">
         <div class="col-12 p-0">
-            <div class="login-card">
+            <div class="login-card" style="background-image: url('{$app_url}/ui/ui_custom/admin/assets/images/login_bg.jpg'); background-position: center center; background-size: cover; background-repeat: no-repeat;">
                 <div>
                     <div>
                         <a class="logo" href="{Text::url('login')}">
