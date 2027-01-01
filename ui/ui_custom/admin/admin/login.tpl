@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="https://raw.githubusercontent.com/dimensidatamedia/dimensi-template/main/adminpanel/assets/css/color-1.css">
     <link rel="stylesheet" href="https://raw.githubusercontent.com/dimensidatamedia/dimensi-template/main/adminpanel/assets/css/style.css">
     <link rel="stylesheet" href="https://raw.githubusercontent.com/dimensidatamedia/dimensi-template/main/adminpanel/assets/css/responsive.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/styles/admin.css?v=1.3.0">
+    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/styles/admin.css?v=1.4.0">
 </head>
 <body class="admin-login-page">
     <div class="container-fluid p-0">
@@ -30,8 +30,7 @@
                     <div>
                         <div>
                             <a class="logo" href="{Text::url('login')}" aria-label="{$_c['CompanyName']}">
-                                <img class="img-fluid for-light" src="https://raw.githubusercontent.com/dimensidatamedia/dimensi-template/main/adminpanel/assets/images/logo/logo.png" alt="{$_c['CompanyName']}">
-                                <img class="img-fluid for-dark" src="https://raw.githubusercontent.com/dimensidatamedia/dimensi-template/main/adminpanel/assets/images/logo/logo_dark.png" alt="{$_c['CompanyName']}">
+                                <img class="img-fluid" src="https://raw.githubusercontent.com/dimensidatamedia/dimensi-template/main/adminpanel/assets/images/logo/logo.png" alt="{$_c['CompanyName']}">
                             </a>
                         </div>
                         <div class="login-main">
