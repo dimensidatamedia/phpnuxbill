@@ -441,3 +441,37 @@ body.dark-mode .content-wrapper,body.dark-mode .right-side{background:var(--dm-p
   .admin-login-page .login-card .login-main { width: 100%; padding: 28px 22px; }
   .admin-login-page .login-card .logo { margin-bottom: 22px; }
 }
+
+
+/* Final compatibility fix: the old custom login card was also used as a narrow
+   form card. In the Dimensi template it is the full-screen page wrapper. */
+body.admin-login-page .login-card {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  background-image: url("https://raw.githubusercontent.com/dimensidatamedia/dimensi-template/main/adminpanel/assets/images/login/login_bg.jpg");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+body.admin-login-page .login-card > div {
+  width: 100%;
+}
+body.admin-login-page .login-card .login-main {
+  width: 450px;
+  max-width: 100%;
+}
+body.admin-login-page .login-card .logo img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+}
+@media (max-width: 575px) {
+  body.admin-login-page .login-card {
+    padding: 20px 14px;
+  }
+  body.admin-login-page .login-card .login-main {
+    width: 100%;
+    padding: 28px 22px;
+  }
+}
