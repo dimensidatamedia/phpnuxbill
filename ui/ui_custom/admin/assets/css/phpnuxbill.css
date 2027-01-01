@@ -63,3 +63,102 @@
   visibility: visible !important;
   opacity: 1 !important;
 }
+
+
+/* Sidebar visibility fix scoped to the actual #pageWrapper used by dashboard.tpl.
+   Keep the menu in normal document flow; do not rely on the vendor mobile opennav toggle. */
+#pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper {
+  display: block !important;
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 280px !important;
+  min-width: 280px !important;
+  height: 100vh !important;
+  overflow: visible !important;
+  z-index: 1000 !important;
+  background: #fff !important;
+}
+#pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper .sidebar-main,
+#pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper #sidebar-menu {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  overflow: visible !important;
+  visibility: visible !important;
+}
+#pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper #sidebar-menu > .sidebar-links {
+  display: block !important;
+  position: relative !important;
+  top: auto !important;
+  left: 0 !important;
+  right: auto !important;
+  width: 100% !important;
+  height: calc(100vh - 90px) !important;
+  margin: 0 !important;
+  padding: 10px 0 24px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: #242934 !important;
+  background: #fff !important;
+  transform: none !important;
+}
+#pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper #sidebar-menu .simplebar-wrapper,
+#pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper #sidebar-menu .simplebar-mask,
+#pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper #sidebar-menu .simplebar-offset,
+#pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper #sidebar-menu .simplebar-content-wrapper,
+#pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper #sidebar-menu .simplebar-content {
+  position: static !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 100% !important;
+  overflow: visible !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+#pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper #sidebar-menu .simplebar-content > li,
+#pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper #sidebar-menu .simplebar-content > li > a {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper #sidebar-menu .simplebar-content > li > a {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 42px !important;
+  padding: 10px 18px !important;
+  color: #242934 !important;
+}
+#pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper #sidebar-menu .simplebar-content > li > a span {
+  display: inline !important;
+  color: #242934 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper #sidebar-menu .simplebar-content > li.sidebar-main-title {
+  display: block !important;
+  padding: 16px 18px 6px !important;
+  color: #888 !important;
+}
+#pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper #sidebar-menu .simplebar-content > li.sidebar-main-title h6 {
+  color: #888 !important;
+}
+#pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper #sidebar-menu .simplebar-content > li .sidebar-submenu {
+  display: none;
+  padding-left: 28px !important;
+}
+#pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper #sidebar-menu .simplebar-content > li > a.active + .sidebar-submenu,
+#pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper #sidebar-menu .simplebar-content > li > a.open + .sidebar-submenu {
+  display: block;
+}
+@media (min-width: 992px) {
+  #pageWrapper.compact-wrapper .page-body-wrapper > .page-body {
+    margin-left: 280px !important;
+    width: calc(100% - 280px) !important;
+  }
+}
