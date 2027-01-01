@@ -280,7 +280,7 @@ body.dark-mode .content-wrapper,body.dark-mode .right-side{background:var(--dm-p
   align-items: center;
   justify-content: center;
   margin: 0 auto;
-  background: url("https://raw.githubusercontent.com/dimensidatamedia/dimensi-template/main/adminpanel/assets/images/login/login_bg.jpg");
+  background: url("../assets/images/dimensi/login_bg.jpg");
   background-position: center;
   padding: 30px 12px;
 }
@@ -449,7 +449,7 @@ body.admin-login-page .login-card {
   width: 100%;
   max-width: none;
   min-height: 100vh;
-  background-image: url("https://raw.githubusercontent.com/dimensidatamedia/dimensi-template/main/adminpanel/assets/images/login/login_bg.jpg");
+  background-image: url("../assets/images/dimensi/login_bg.jpg");
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
