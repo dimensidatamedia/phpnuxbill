@@ -1,8 +1,8 @@
 # UI Custom — Dimensi Billing
 
-Folder ini berisi override template Smarty PHPNuxBill. File di sini terpisah dari template inti `ui/ui/`, sehingga penyesuaian tampilan tidak mengubah core.
+Folder ini berisi override template Smarty PHPNuxBill. Semua perubahan tampilan berada di `ui/ui_custom/`; template inti `ui/ui/` tidak diubah.
 
-## Struktur
+## Struktur Admin
 
 ```text
 ui_custom/
@@ -14,29 +14,41 @@ ui_custom/
 │   │   ├── fonts/
 │   │   ├── webfonts/
 │   │   └── svg/
+│   ├── partials/
+│   │   ├── header.tpl
+│   │   ├── loader.tpl
+│   │   ├── topbar.tpl
+│   │   ├── sidebar.tpl
+│   │   ├── breadcrumb.tpl
+│   │   ├── footer.tpl
+│   │   ├── scripts.tpl
+│   │   └── footer-end.tpl
 │   ├── admin/
 │   │   └── login.tpl
-│   ├── dimensi/
-│   │   └── komponen layout admin
 │   ├── dashboard.tpl
-│   ├── dashboard-new.tpl
 │   └── header.tpl
-└── customer/
-    └── assets/
+├── customer/
+│   └── assets/
+└── README.md
 ```
+
+`admin/admin/login.tpl` mengikuti lokasi template login yang dipanggil oleh controller PHPNuxBill. `admin/header.tpl` tetap menjadi override header bawaan untuk halaman admin lain; komponen shell dashboard Dimensi berada di `admin/partials/`.
+
+## Dashboard
+
+Hanya ada satu template dashboard, yaitu `admin/dashboard.tpl`. Controller mengirim kedua mode dashboard ke template ini:
+- Mode `dynamic` menampilkan kartu statistik, monitoring sistem, dan dashboard cards.
+- Mode widget menampilkan widget PHPNuxBill beserta pengaturan posisi dan refresh.
+
+Kedua mode mempertahankan proses backend dan data yang disiapkan oleh `system/controllers/dashboard.php`.
 
 ## Aturan aset
 
-- Semua aset khusus Admin wajib berada di `admin/assets/`.
-- CSS Admin berada di `admin/assets/css/`; JavaScript di `admin/assets/js/`; gambar di `admin/assets/images/`; font di `admin/assets/fonts/` atau `admin/assets/webfonts/`.
-- Aset Customer nantinya hanya berada di `customer/assets/`. CSS, JavaScript, gambar, dan font Customer tidak dicampur dengan aset Admin.
-- Jangan menambahkan aset baru ke folder `ui_custom/assets/` atau `ui_custom/styles/`.
+- Aset khusus Admin wajib berada di `admin/assets/`.
+- Aset Customer nantinya wajib berada di `customer/assets/`; jangan mencampur CSS, JavaScript, gambar, atau font antar area.
+- Jangan menambahkan aset baru ke folder global `ui_custom/assets/` atau `ui_custom/styles/`.
 - Jangan mengubah template maupun aset asli di `ui/ui/`.
-
-## Integrasi PHPNuxBill
-
-Route, autentikasi, CSRF, CAPTCHA, session, controller, data billing, dan logika widget tetap menggunakan backend PHPNuxBill. Perubahan tampilan dilakukan melalui template override di folder ini.
 
 ## Sumber desain
 
-Arah visual Admin mengacu pada https://github.com/dimensidatamedia/dimensi-template/tree/main/adminpanel. Aset yang diperlukan disimpan lokal di `admin/assets/`; halaman tidak perlu mengambil aset desain dari GitHub saat dijalankan.
+Arah visual Admin mengacu pada https://github.com/dimensidatamedia/dimensi-template/tree/main/adminpanel. Aset desain yang digunakan disimpan lokal di `admin/assets/`.
