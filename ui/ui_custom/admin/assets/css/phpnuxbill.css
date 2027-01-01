@@ -32,3 +32,34 @@
 .page-wrapper.compact-wrapper .page-body-wrapper > .sidebar-wrapper .sidebar-links .sidebar-submenu { display: none; padding-left: 28px; }
 .page-wrapper.compact-wrapper .page-body-wrapper > .sidebar-wrapper .sidebar-links .sidebar-title.active + .sidebar-submenu { display: block; }
 @media (min-width: 992px) { .page-wrapper.compact-wrapper .page-body-wrapper > .sidebar-wrapper { position: fixed; top: 0; bottom: 0; left: 0; } .page-wrapper.compact-wrapper .page-body-wrapper > .page-body { margin-left: 280px; } }
+
+
+/* Final override: the vendor compact sidebar stylesheet offsets the menu
+   by -300px until the opennav class is toggled. This custom shell must keep
+   the desktop navigation visible without requiring that mobile toggle. */
+.page-wrapper.compact-wrapper .page-body-wrapper div.sidebar-wrapper .sidebar-main .sidebar-links {
+  left: 0 !important;
+  color: #242934 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.page-wrapper.compact-wrapper .page-body-wrapper div.sidebar-wrapper .sidebar-main .sidebar-links .simplebar-wrapper,
+.page-wrapper.compact-wrapper .page-body-wrapper div.sidebar-wrapper .sidebar-main .sidebar-links .simplebar-mask,
+.page-wrapper.compact-wrapper .page-body-wrapper div.sidebar-wrapper .sidebar-main .sidebar-links .simplebar-offset,
+.page-wrapper.compact-wrapper .page-body-wrapper div.sidebar-wrapper .sidebar-main .sidebar-links .simplebar-content-wrapper,
+.page-wrapper.compact-wrapper .page-body-wrapper div.sidebar-wrapper .sidebar-main .sidebar-links .simplebar-content {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.page-wrapper.compact-wrapper .page-body-wrapper div.sidebar-wrapper .sidebar-main .sidebar-links .simplebar-content > li {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.page-wrapper.compact-wrapper .page-body-wrapper div.sidebar-wrapper .sidebar-main .sidebar-links .simplebar-content > li > a,
+.page-wrapper.compact-wrapper .page-body-wrapper div.sidebar-wrapper .sidebar-main .sidebar-links .simplebar-content > li > div,
+.page-wrapper.compact-wrapper .page-body-wrapper div.sidebar-wrapper .sidebar-main .sidebar-links .simplebar-content > li > a span {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
