@@ -15,7 +15,12 @@
     <link href="https://fonts.googleapis.com/css?family=Rubik:400,400i,500,500i,700,700i&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{$app_url}/ui/ui/styles/fontawesome.css">
-    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/styles/admin.css?v=1.2.0">
+    <!-- Original Dimensi adminpanel theme assets -->
+    <link rel="stylesheet" href="https://raw.githubusercontent.com/dimensidatamedia/dimensi-template/main/adminpanel/assets/css/vendors/bootstrap.css">
+    <link rel="stylesheet" href="https://raw.githubusercontent.com/dimensidatamedia/dimensi-template/main/adminpanel/assets/css/color-1.css">
+    <link rel="stylesheet" href="https://raw.githubusercontent.com/dimensidatamedia/dimensi-template/main/adminpanel/assets/css/style.css">
+    <link rel="stylesheet" href="https://raw.githubusercontent.com/dimensidatamedia/dimensi-template/main/adminpanel/assets/css/responsive.css">
+    <link rel="stylesheet" href="{$app_url}/ui/ui_custom/styles/admin.css?v=1.3.0">
 </head>
 <body class="admin-login-page">
     <div class="container-fluid p-0">
