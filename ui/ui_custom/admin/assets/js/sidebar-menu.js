@@ -341,15 +341,12 @@ if(current.indexOf(link) != -1){
     }
 }
 // Sidebar pin-drops
+// Pin-title section is optional in this custom sidebar. Do not access it when absent.
 const pinTitle = document.querySelector(".pin-title");
 let pinIcon = document.querySelectorAll(".sidebar-list .fa-thumb-tack");
 function togglePinnedName() {
   if (!pinTitle) return;
-  if (document.getElementsByClassName("pined").length) {
-    if (!pinTitle.classList.contains("show")) pinTitle.classList.add("show");
-  } else {
-    pinTitle.classList.remove("show");
-  }
+  pinTitle.classList.toggle("show", document.getElementsByClassName("pined").length > 0);
 }
 
 pinIcon.forEach((item, index) => {
