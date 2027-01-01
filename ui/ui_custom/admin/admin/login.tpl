@@ -66,7 +66,7 @@
 
                                 <div class="form-group mb-0">
                                     <div class="text-end mt-3">
-                                        <button class="btn btn-primary btn-block w-100" type="submit" id="submitBtn">
+                                        <button class="btn btn-primary btn-block w-100 dimensi-login-submit" type="submit" id="submitBtn">
                                             <span id="btnText">{Lang::T('Sign in')}</span>
                                         </button>
                                     </div>
