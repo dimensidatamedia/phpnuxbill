@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="{$app_url}/ui/ui/styles/fontawesome.css">
     <link rel="stylesheet" href="{$app_url}/ui/ui_custom/styles/admin.css?v=1.0.0">
 </head>
-<body>
+<body class="admin-login-page">
     <main class="login-shell">
         <section class="brand-panel" aria-label="Administrator portal">
             <div class="brand-content">
