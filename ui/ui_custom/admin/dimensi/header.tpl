@@ -17,8 +17,4 @@
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/dimensi-admin/css/vendors/slick-theme.css">
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/dimensi-admin/css/vendors/scrollbar.css">
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/assets/dimensi-admin/css/vendors/animate.css">
-<style>
-@font-face{font-family:Roboto;src:url('{$app_url}/ui/ui_custom/assets/fonts/dimensi/Roboto[wdth,wght].ttf') format('truetype');font-display:swap}
-@font-face{font-family:Rubik;src:url('{$app_url}/ui/ui_custom/assets/fonts/dimensi/Rubik[wght].ttf') format('truetype');font-display:swap}
-</style>
 </head>
