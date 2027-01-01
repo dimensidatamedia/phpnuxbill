@@ -352,7 +352,9 @@ function togglePinnedName() {
 }
 
 pinIcon.forEach((item, index) => {
-  var linkName = item.parentNode.querySelector("span").innerHTML;
+  var label = item.parentNode.querySelector("span");
+  if (!label) return;
+  var linkName = label.textContent.trim();
   var InitialLocalStorage = JSON.parse(localStorage.getItem("pins") || false);
 
   if (InitialLocalStorage && InitialLocalStorage.includes(linkName)) {
