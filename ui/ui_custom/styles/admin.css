@@ -475,3 +475,20 @@ body.admin-login-page .login-card .logo img {
     padding: 28px 22px;
   }
 }
+
+
+/* Self-hosted fonts copied from Google Fonts repository. */
+@font-face {
+  font-family: "Rubik";
+  src: url("../assets/fonts/dimensi/Rubik[wght].ttf") format("truetype");
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto";
+  src: url("../assets/fonts/dimensi/Roboto[wdth,wght].ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
