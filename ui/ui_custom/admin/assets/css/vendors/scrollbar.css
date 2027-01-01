@@ -186,7 +186,6 @@
 }
 
 .hs-dummy-scrollbar-size {
-  direction: rtl;
   position: fixed;
   opacity: 0;
   visibility: hidden;
