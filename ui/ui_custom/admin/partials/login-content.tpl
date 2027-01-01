@@ -54,4 +54,5 @@
             </div>
         </div>
     </div>
+    {include file="admin/partials/login-scripts.tpl"}
 </div>
