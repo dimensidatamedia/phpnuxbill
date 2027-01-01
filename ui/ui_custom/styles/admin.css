@@ -1,4 +1,10 @@
-        :root {
+/* =========================================================
+   ADMIN STYLESHEET
+   Organize shared admin components and page-specific styles
+   ========================================================= */
+
+/* 01. Design tokens and base */
+:root {
     color-scheme: light;
     --page: #f3f6fb;
     --surface: #ffffff;
@@ -11,8 +17,8 @@
     --shadow: 0 24px 70px rgba(28, 43, 75, .12);
 }
 * { box-sizing: border-box; }
-html, body { min-height: 100%; }
-body {
+html, body.admin-login-page { min-height: 100%; }
+body.admin-login-page {
     margin: 0;
     font-family: 'DM Sans', sans-serif;
     color: var(--ink);
@@ -21,6 +27,7 @@ body {
         radial-gradient(circle at 90% 88%, rgba(39,190,170,.10), transparent 25rem),
         var(--page);
 }
+/* 02. Login page layout */
 .login-shell {
     min-height: 100vh;
     display: grid;
@@ -31,6 +38,7 @@ body {
     gap: 34px;
     align-items: stretch;
 }
+/* 03. Login branding panel */
 .brand-panel {
     position: relative;
     overflow: hidden;
@@ -89,6 +97,7 @@ body {
     color: rgba(255,255,255,.78); font-size: 12px; line-height: 1.6;
 }
 .security-note i { color: #aab8ff; font-size: 19px; }
+/* 04. Login form and fields */
 .login-side { display: flex; align-items: center; justify-content: center; padding: 28px 3vw; }
 .login-card { width: 100%; max-width: 440px; }
 .mobile-brand { display: none; }
@@ -104,6 +113,7 @@ body {
     letter-spacing: -1.2px;
 }
 .login-heading p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+/* 05. Feedback, alerts, and form actions */
 .alert-message {
     display: flex; gap: 11px; align-items: flex-start;
     padding: 13px 15px; margin: 0 0 22px;
@@ -154,12 +164,14 @@ body {
 .back-link:hover { color: var(--accent); }
 .back-link i { margin-right: 7px; }
 .login-footer { margin-top: 54px; color: #a0aabc; text-align: center; font-size: 11px; }
+/* 06. Login theme variants */
 @media (prefers-color-scheme: dark) {
     body { --page:#101827; --surface:#172235; --ink:#e8edf7; --muted:#9aa8bd; --line:#2a3850; --soft:#202d4c; background:radial-gradient(circle at 12% 12%,rgba(83,109,254,.14),transparent 28rem),#101827; }
     .input-label { color:#c4cee0; }
     .alert-danger { color:#ffb6c0; background:#351f2a; border-color:#58303c; }
     .alert-success { color:#a7e8c3; background:#183329; border-color:#285541; }
 }
+/* 07. Login responsive layout */
 @media (max-width: 900px) {
     .login-shell { grid-template-columns: 1fr; max-width: 560px; padding: 20px; gap: 0; }
     .brand-panel { display: none; }
