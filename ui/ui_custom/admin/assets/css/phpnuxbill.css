@@ -19,3 +19,16 @@
 #pageWrapper.compact-wrapper .page-body-wrapper .sidebar-wrapper .sidebar-main .sidebar-links > li > a {
   text-decoration: none;
 }
+
+
+/* Keep the Dimensi vertical navigation visible in the PHPNuxBill admin shell. */
+.page-wrapper.compact-wrapper .page-body-wrapper > .sidebar-wrapper { display: block; visibility: visible; opacity: 1; width: 280px; min-width: 280px; z-index: 10; }
+.page-wrapper.compact-wrapper .page-body-wrapper > .sidebar-wrapper .sidebar-main { display: block; visibility: visible; opacity: 1; }
+.page-wrapper.compact-wrapper .page-body-wrapper > .sidebar-wrapper .sidebar-links { display: block; visibility: visible; opacity: 1; height: calc(100vh - 80px); overflow-y: auto; list-style: none; margin: 0; padding: 12px 0; white-space: normal; }
+.page-wrapper.compact-wrapper .page-body-wrapper > .sidebar-wrapper .sidebar-links > li { display: block; visibility: visible; opacity: 1; }
+.page-wrapper.compact-wrapper .page-body-wrapper > .sidebar-wrapper .sidebar-links .sidebar-link { display: flex; align-items: center; min-height: 42px; padding: 10px 18px; color: #2c323f; text-decoration: none; }
+.page-wrapper.compact-wrapper .page-body-wrapper > .sidebar-wrapper .sidebar-links .sidebar-link span { display: inline-block; visibility: visible; opacity: 1; color: inherit; }
+.page-wrapper.compact-wrapper .page-body-wrapper > .sidebar-wrapper .sidebar-links .sidebar-main-title { display: block; padding: 18px 20px 8px; color: #999; }
+.page-wrapper.compact-wrapper .page-body-wrapper > .sidebar-wrapper .sidebar-links .sidebar-submenu { display: none; padding-left: 28px; }
+.page-wrapper.compact-wrapper .page-body-wrapper > .sidebar-wrapper .sidebar-links .sidebar-title.active + .sidebar-submenu { display: block; }
+@media (min-width: 992px) { .page-wrapper.compact-wrapper .page-body-wrapper > .sidebar-wrapper { position: fixed; top: 0; bottom: 0; left: 0; } .page-wrapper.compact-wrapper .page-body-wrapper > .page-body { margin-left: 280px; } }
