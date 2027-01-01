@@ -1,61 +1,54 @@
+{* Dimensi Template: adminpanel/login.php - markup/classes preserved *}
 <div class="container-fluid p-0">
     <div class="row m-0">
         <div class="col-12 p-0">
             <div class="login-card">
                 <div>
                     <div>
-                        <a class="logo" href="{Text::url('login')}" aria-label="{$_c['CompanyName']}">
-                            <img class="img-fluid" src="{$app_url}/ui/ui_custom/admin/assets/images/logo.png" alt="{$_c['CompanyName']}">
+                        <a class="logo" href="{Text::url('login')}">
+                            <img class="img-fluid for-light" src="{$app_url}/ui/ui_custom/admin/assets/images/logo.png" alt="{$_c['CompanyName']}">
                         </a>
                     </div>
                     <div class="login-main">
                         <form class="theme-form" action="{Text::url('admin/post')}" method="post" id="adminLoginForm">
-                            <h4>{Lang::T('Sign in to account')}</h4>
-                            <p>{Lang::T('Enter your username and password to login')}</p>
+                            <h4>Sign in to account</h4>
+                            <p>Enter your username and password to login</p>
 
                             {if isset($notify)}
-                                <div class="alert-message {if ($notify_t|default:'') == 's' || strpos($notify, 'alert-success') !== false}alert-success{else}alert-danger{/if}" role="alert">
-                                    <i class="fas fa-info-circle"></i>
-                                    <div>{$notify|escape|replace:'&lt;br&gt;':'<br>'|replace:'&lt;b&gt;':'<b>'|replace:'&lt;/b&gt;':'</b>'}</div>
-                                </div>
+                                <div class="alert alert-danger" role="alert">{$notify}</div>
                             {/if}
 
                             <input type="hidden" name="csrf_token" value="{$csrf_token}">
 
                             <div class="form-group">
                                 <label class="col-form-label" for="username">{Lang::T('Username')}</label>
-                                <input class="form-control" type="text" id="username" name="username" placeholder="{Lang::T('Enter your username')}" required autofocus autocomplete="username">
+                                <input class="form-control" type="text" id="username" name="username" required placeholder="{Lang::T('Enter your username')}" autocomplete="username">
                             </div>
 
                             <div class="form-group">
                                 <label class="col-form-label" for="password">{Lang::T('Password')}</label>
                                 <div class="form-input position-relative">
                                     <input class="form-control" type="password" id="password" name="password" required placeholder="*********" autocomplete="current-password">
-                                    <div class="show-hide">
-                                        <button type="button" id="togglePasswordBtn" aria-label="{Lang::T('Toggle Password Visibility')}" aria-pressed="false">
-                                            <span class="show" id="passwordToggleText"></span>
-                                        </button>
-                                    </div>
+                                    <div class="show-hide"><span class="show" id="passwordToggle"></span></div>
                                 </div>
                             </div>
 
                             {if !empty($captcha_widget)}
-                                <div class="captcha-wrapper">{$captcha_widget}</div>
+                                <div class="form-group">{$captcha_widget}</div>
                             {/if}
 
                             <div class="form-group mb-0">
                                 <div class="text-end mt-3">
-                                    <button class="dimensi-login-submit" type="submit" id="submitBtn" style="display:block!important;width:100%!important;min-height:44px!important;padding:10px 15px!important;border:1px solid #7366ff!important;border-radius:5px!important;background:#7366ff!important;background-color:#7366ff!important;color:#ffffff!important;font-family:Rubik,sans-serif!important;font-size:14px!important;font-weight:500!important;line-height:1.5!important;opacity:1!important;visibility:visible!important;cursor:pointer!important;">
+                                    <button class="btn btn-primary btn-block w-100" type="submit" id="submitBtn">
                                         <span id="btnText">{Lang::T('Sign in')}</span>
                                     </button>
                                 </div>
                             </div>
 
-                            <a class="login-back" href="{Text::url('login')}">
-                                <i class="fas fa-arrow-left"></i> {Lang::T('Go to Member Portal')}
-                            </a>
+                            <p class="mt-4 mb-0 text-center">
+                                <a class="ms-2" href="{Text::url('login')}">{Lang::T('Go to Member Portal')}</a>
+                            </p>
                         </form>
-                        <p class="login-copyright">&copy; {date('Y')} {$_c['CompanyName']}. {Lang::T('All rights reserved.')}</p>
                     </div>
                 </div>
             </div>
