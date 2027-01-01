@@ -8,14 +8,18 @@
 <meta name="theme-color" content="#ffffff">
 <title>Dashboard | {$_c['CompanyName']|default:'Dimensi Data Media'|escape}</title>
 <link rel="icon" href="{$app_url}/ui/ui_custom/admin/assets/images/favicon.png" type="image/png">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/bootstrap.css">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/fontawesome.css">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/color-1.css">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/style.css">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/responsive.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/font-awesome.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/icofont.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/themify.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/flag-icon.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/feather-icon.css">
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/slick.css">
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/slick-theme.css">
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/scrollbar.css">
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/animate.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/bootstrap.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/color-1.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/style.css">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/responsive.css">
 <script src="{$app_url}/ui/ui_custom/admin/assets/js/chart/chartjs/chart.min.js"></script>
 </head>
