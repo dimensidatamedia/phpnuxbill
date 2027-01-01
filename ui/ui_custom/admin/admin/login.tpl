@@ -40,7 +40,7 @@
 
                             <div class="form-group mb-0">
                                 <div class="text-end mt-3">
-                                    <button class="btn btn-primary btn-block w-100" type="submit">{Lang::T('Sign in')}</button>
+                                    <button class="btn btn-primary btn-block w-100" type="submit">Sign in</button>
                                 </div>
                             </div>
 
