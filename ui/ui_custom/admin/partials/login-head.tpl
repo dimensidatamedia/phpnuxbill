@@ -26,7 +26,5 @@
     <link id="color" rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/color-1.css" media="screen">
     <link rel="stylesheet" type="text/css" href="{$app_url}/ui/ui_custom/admin/assets/css/style.css">
     <link rel="stylesheet" type="text/css" href="{$app_url}/ui/ui_custom/admin/assets/css/responsive.css">
-    {include file="theme-color.tpl"}
-    {include file="sw-register.tpl"}
 </head>
 <body>
