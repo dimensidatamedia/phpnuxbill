@@ -3,11 +3,11 @@
 <div class="container-fluid p-0">
     <div class="row m-0">
         <div class="col-12 p-0">
-            <div class="login-card" style="background-image: url('{$app_url}/ui/ui_custom/admin/assets/images/login_bg.jpg'); background-position: center center; background-size: cover; background-repeat: no-repeat;">
+            <div class="login-card">
                 <div>
                     <div>
                         <a class="logo" href="{Text::url('login')}">
-                            <img class="img-fluid for-light" src="{$app_url}/ui/ui_custom/admin/assets/images/logo.png" alt="{$_c['CompanyName']}">
+                            <img class="img-fluid for-light" src="{$app_url}/ui/ui_custom/admin/assets/images/logo/logo.png" alt="{$_c['CompanyName']}">
                         </a>
                     </div>
                     <div class="login-main">
@@ -40,7 +40,7 @@
 
                             <div class="form-group mb-0">
                                 <div class="text-end mt-3">
-                                    <button class="btn btn-primary btn-block w-100" style="background-color:#7366FF !important; border-color:#7366FF !important; color:#FFFFFF !important;" type="submit">Sign in</button>
+                                    <button class="btn btn-primary btn-block w-100" type="submit">Sign in</button>
                                 </div>
                             </div>
 
