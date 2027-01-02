@@ -21,7 +21,7 @@
 {if $can_view_system && !empty($system_status.cron)}
 <div class="dash-block" data-block="cron" data-title="{Lang::T('Cron status')|escape}" style="order:{$dash_order['cron']|default:0}">
 {if $system_status.cron.status == 'danger'}
-<div class="isp-card isp-rounded-lg isp-padding-4 isp-margin-bottom-6"
+<div class="card isp-card isp-rounded-lg isp-padding-4 isp-margin-bottom-6"
     style="border-left: 4px solid #f56565; background: rgba(245, 101, 101, 0.08);">
     <div class="isp-flex isp-align-center isp-justify-between" style="flex-wrap: wrap; gap: 10px;">
         <div class="isp-flex isp-align-center" style="gap: 12px;">
@@ -43,7 +43,7 @@
     </div>
 </div>
 {elseif $system_status.cron.status == 'warning'}
-<div class="isp-card isp-rounded-lg isp-padding-4 isp-margin-bottom-6"
+<div class="card isp-card isp-rounded-lg isp-padding-4 isp-margin-bottom-6"
     style="border-left: 4px solid #ed8936; background: rgba(237, 137, 54, 0.08);">
     <div class="isp-flex isp-align-center isp-justify-between" style="flex-wrap: wrap; gap: 10px;">
         <div class="isp-flex isp-align-center" style="gap: 12px;">
@@ -86,7 +86,7 @@
 <div class="dash-block" data-block="stats" data-title="{Lang::T('Statistics')|escape}" style="order:{$dash_order['stats']|default:0}">
 <div class="top-stats-grid">
     <!-- Card 1: Total Customers -->
-    <div class="isp-stat-card isp-card isp-padding-6 isp-rounded-lg">
+    <div class="card isp-stat-card isp-card isp-padding-6 isp-rounded-lg">
         <div class="isp-flex isp-align-center isp-justify-between">
             <div id="total-customers-content">
                 <p class="isp-text-sm isp-font-medium isp-text-gray-dark">{Lang::T('Total Customers')}</p>
@@ -106,7 +106,7 @@
     </div>
 
     <!-- Card 2: Active Connections -->
-    <div class="isp-stat-card isp-card isp-padding-6 isp-rounded-lg">
+    <div class="card isp-stat-card isp-card isp-padding-6 isp-rounded-lg">
         <div class="isp-flex isp-align-center isp-justify-between">
             <div id="active-connections-content">
                 <p class="isp-text-sm isp-font-medium isp-text-gray-dark">{Lang::T('Active Connections')}</p>
@@ -125,7 +125,7 @@
     </div>
 
     <!-- Card 3: Online Users (Live - Mikrotik API, Radius REST, Radius MySQL) -->
-    <div class="isp-stat-card isp-card isp-padding-6 isp-rounded-lg">
+    <div class="card isp-stat-card isp-card isp-padding-6 isp-rounded-lg">
         <div class="isp-flex isp-align-center isp-justify-between">
             <div id="online-users-content">
                 {* the dot is in the title's own line, so it sits on the text and the card keeps the other cards' spacing *}
@@ -162,7 +162,7 @@
     </div>
 
     <!-- Card 4: Monthly Revenue -->
-    <div class="isp-stat-card isp-card isp-padding-6 isp-rounded-lg">
+    <div class="card isp-stat-card isp-card isp-padding-6 isp-rounded-lg">
         <div class="isp-flex isp-align-center isp-justify-between">
             <div id="monthly-revenue-content">
                 <p class="isp-text-sm isp-font-medium isp-text-gray-dark">{Lang::T('Monthly Revenue')}</p>
@@ -182,7 +182,7 @@
     </div>
 
     <!-- Card 5: Today Sales -->
-    <div class="isp-stat-card isp-card isp-padding-6 isp-rounded-lg">
+    <div class="card isp-stat-card isp-card isp-padding-6 isp-rounded-lg">
         <div class="isp-flex isp-align-center isp-justify-between">
             <div id="today-sales-content">
                 <p class="isp-text-sm isp-font-medium isp-text-gray-dark">{Lang::T('Today Sales')}</p>
@@ -207,7 +207,7 @@
 {if $can_view_system}
 <!-- System Status & Resource Monitoring -->
 <div class="dash-block" data-block="system" data-title="{Lang::T('System status')|escape}" style="order:{$dash_order['system']|default:0}">
-<div class="isp-card isp-padding-6 isp-rounded-lg isp-margin-bottom-6">
+<div class="card isp-card isp-padding-6 isp-rounded-lg isp-margin-bottom-6">
     <div class="sys-header-bar">
         <div class="isp-flex isp-align-center" style="gap: 12px;">
             <div
@@ -248,7 +248,7 @@
     <!-- 4 System Resource Graphs (Disk, RAM, CPU, Database & Uptime) -->
     <div class="sys-resource-grid">
         <!-- 1. Disk Storage -->
-        <div class="sys-stat-card">
+        <div class="card sys-stat-card">
             <div>
                 <div class="isp-flex isp-align-center isp-justify-between isp-margin-bottom-2">
                     <span class="isp-text-xs isp-font-semibold"
@@ -283,7 +283,7 @@
         </div>
 
         <!-- 2. RAM (Memory) -->
-        <div class="sys-stat-card">
+        <div class="card sys-stat-card">
             <div>
                 <div class="isp-flex isp-align-center isp-justify-between isp-margin-bottom-2">
                     <span class="isp-text-xs isp-font-semibold"
@@ -320,7 +320,7 @@
         </div>
 
         <!-- 3. CPU Load & Utilization -->
-        <div class="sys-stat-card">
+        <div class="card sys-stat-card">
             <div>
                 <div class="isp-flex isp-align-center isp-justify-between isp-margin-bottom-2">
                     <span class="isp-text-xs isp-font-semibold"
@@ -356,7 +356,7 @@
         </div>
 
         <!-- 4. Database & System Uptime -->
-        <div class="sys-stat-card">
+        <div class="card sys-stat-card">
             <div>
                 <div class="isp-flex isp-align-center isp-justify-between isp-margin-bottom-2">
                     <span class="isp-text-xs isp-font-semibold"
@@ -422,7 +422,7 @@
 
         <div class="sys-services-grid" id="services-status-matrix">
             {foreach $system_status.services as $svc}
-            <div class="sys-service-card">
+            <div class="card sys-service-card">
                 <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;">
                     <div
                         style="width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; {if $svc.badge_class == 'success'}background: rgba(72, 187, 120, 0.12); color: #48bb78;{elseif $svc.badge_class == 'warning'}background: rgba(237, 137, 54, 0.12); color: #ed8936;{elseif $svc.badge_class == 'danger'}background: rgba(245, 101, 101, 0.12); color: #f56565;{else}background: rgba(160, 174, 192, 0.12); color: #718096;{/if}">
@@ -442,7 +442,7 @@
                 </span>
             </div>
             {/foreach}
-            <div class="sys-service-card" id="sys-time-card">
+            <div class="card sys-service-card" id="sys-time-card">
                 <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;">
                     <div
                         style="width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(66, 153, 225, 0.12); color: #4299e1;">
@@ -484,7 +484,7 @@
 
 <!-- Dedicated Live Online Users Multi-Gateway Card (Bigger Card with Separate Columns) -->
 <div class="dash-block" data-block="online" data-title="{Lang::T('Online users')|escape}" style="order:{$dash_order['online']|default:0}">
-<div class="isp-card isp-padding-6 isp-rounded-lg isp-margin-bottom-6" id="card-online-users-multitech">
+<div class="card isp-card isp-padding-6 isp-rounded-lg isp-margin-bottom-6" id="card-online-users-multitech">
     <!-- Header -->
     <div
         style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid rgba(0,0,0,0.06);">
@@ -725,7 +725,7 @@
 <div class="dash-block" data-block="charts1" data-title="{Lang::T('Sales and customer growth')|escape}" style="order:{$dash_order['charts1']|default:0}">
 <div class="isp-grid isp-grid-cols-1 isp-grid-cols-lg-2 isp-gap-6 isp-margin-bottom-6">
     <!-- Sales Report Chart -->
-    <div class="isp-card isp-padding-6 isp-rounded-lg">
+    <div class="card isp-card isp-padding-6 isp-rounded-lg">
         <div class="isp-flex isp-align-center isp-justify-between isp-margin-bottom-4">
             <h2 id="sales-report-title" class="isp-text-lg isp-font-semibold">{Lang::T('Sales Report')}</h2>
             <div class="isp-flex isp-space-x-2" id="sales-timeframe-btns">
@@ -745,7 +745,7 @@
     </div>
 
     <!-- Customer Growth Chart -->
-    <div class="isp-card isp-padding-6 isp-rounded-lg">
+    <div class="card isp-card isp-padding-6 isp-rounded-lg">
         <div class="isp-flex isp-align-center isp-justify-between isp-margin-bottom-4">
             <h2 id="customer-growth-title" class="isp-text-lg isp-font-semibold">{Lang::T('Customer Growth')}</h2>
             <div class="isp-flex isp-space-x-2" id="customer-filter-btns">
@@ -768,7 +768,7 @@
 <div class="dash-block" data-block="charts2" data-title="{Lang::T('Network and transactions')|escape}" style="order:{$dash_order['charts2']|default:0}">
 <div class="isp-grid isp-grid-cols-1 isp-grid-cols-lg-2 isp-gap-6 isp-margin-bottom-6">
     <!-- Network Status Chart (Routers + Radius Server & NAS) -->
-    <div class="isp-card isp-padding-6 isp-rounded-lg">
+    <div class="card isp-card isp-padding-6 isp-rounded-lg">
         <div class="isp-flex isp-align-center isp-justify-between isp-margin-bottom-4">
             <div class="isp-flex isp-align-center" style="gap: 8px;">
                 <h2 id="network-status-title" class="isp-text-lg isp-font-semibold">{Lang::T('Network Status')}</h2>
@@ -1080,7 +1080,7 @@
     </div>
 
     <!-- Transactions by Service (replaces dummy Support Tickets) -->
-    <div class="isp-card isp-padding-6 isp-rounded-lg">
+    <div class="card isp-card isp-padding-6 isp-rounded-lg">
         <div class="isp-flex isp-align-center isp-justify-between isp-margin-bottom-4">
             <h2 id="services-trx-title" class="isp-text-lg isp-font-semibold">{Lang::T('Transactions by Service')}</h2>
             <div class="isp-flex isp-space-x-2" id="trx-metric-btns">
@@ -1101,7 +1101,7 @@
 <div class="dash-block" data-block="charts3" data-title="{Lang::T('Router, day and plan activity')|escape}" style="order:{$dash_order['charts3']|default:0}">
 <div class="isp-grid isp-grid-cols-1 isp-grid-cols-md-2 isp-grid-cols-lg-3 isp-gap-6 isp-margin-bottom-6">
     <!-- Router Activity / Usage -->
-    <div class="isp-card isp-padding-6 isp-rounded-lg">
+    <div class="card isp-card isp-padding-6 isp-rounded-lg">
         <div class="isp-flex isp-align-center isp-justify-between isp-margin-bottom-4">
             <h2 id="hotspot-usage-title" class="isp-text-lg isp-font-semibold">{Lang::T('Router Activity')}</h2>
             <a href="{Text::url('routers')}" class="isp-text-xs isp-text-blue">{Lang::T('View All')}</a>
@@ -1112,7 +1112,7 @@
     </div>
 
     <!-- Day of Week Activity -->
-    <div class="isp-card isp-padding-6 isp-rounded-lg">
+    <div class="card isp-card isp-padding-6 isp-rounded-lg">
         <div class="isp-flex isp-align-center isp-justify-between isp-margin-bottom-4">
             <h2 id="portal-logins-title" class="isp-text-lg isp-font-semibold">{Lang::T('Day of Week Activity')}</h2>
             <a href="{Text::url('reports')}" class="isp-text-xs isp-text-blue">{Lang::T('View All')}</a>
@@ -1123,7 +1123,7 @@
     </div>
 
     <!-- Plan Distribution by Type -->
-    <div class="isp-card isp-padding-6 isp-rounded-lg">
+    <div class="card isp-card isp-padding-6 isp-rounded-lg">
         <div class="isp-flex isp-align-center isp-justify-between isp-margin-bottom-4">
             <h2 id="bandwidth-usage-title" class="isp-text-lg isp-font-semibold">{Lang::T('Plan Distribution')}</h2>
             <a href="{Text::url('plan/list')}" class="isp-text-xs isp-text-blue">{Lang::T('View All')}</a>
@@ -1139,7 +1139,7 @@
 <div class="dash-block" data-block="charts4" data-title="{Lang::T('Top plans and hourly activity')|escape}" style="order:{$dash_order['charts4']|default:0}">
 <div class="isp-grid isp-grid-cols-1 isp-grid-cols-lg-2 isp-gap-6 isp-margin-bottom-6">
     <!-- Top Selling Plans -->
-    <div class="isp-card isp-padding-6 isp-rounded-lg">
+    <div class="card isp-card isp-padding-6 isp-rounded-lg">
         <div class="isp-flex isp-align-center isp-justify-between isp-margin-bottom-4">
             <h2 id="top-plans-title" class="isp-text-lg isp-font-semibold">{Lang::T('Top Selling Plans')}</h2>
             <div class="isp-flex isp-space-x-2" id="topplans-metric-btns">
@@ -1155,7 +1155,7 @@
     </div>
 
     <!-- Hourly Activity (24 Hours) -->
-    <div class="isp-card isp-padding-6 isp-rounded-lg">
+    <div class="card isp-card isp-padding-6 isp-rounded-lg">
         <div class="isp-flex isp-align-center isp-justify-between isp-margin-bottom-4">
             <h2 id="hourly-activity-title" class="isp-text-lg isp-font-semibold">{Lang::T('Hourly Activity (24h)')}</h2>
             <div class="isp-flex isp-align-center">
@@ -1175,7 +1175,7 @@
 <div class="dash-block" data-block="charts5" data-title="{Lang::T('Peak usage and inventory')|escape}" style="order:{$dash_order['charts5']|default:0}">
 <div class="isp-grid isp-grid-cols-1 isp-grid-cols-lg-2 isp-gap-6">
     <!-- Peak Usage Hours (3-Hour Blocks) -->
-    <div class="isp-card isp-padding-6 isp-rounded-lg">
+    <div class="card isp-card isp-padding-6 isp-rounded-lg">
         <div class="isp-flex isp-align-center isp-justify-between isp-margin-bottom-4">
             <h2 id="peak-usage-title" class="isp-text-lg isp-font-semibold">{Lang::T('Peak Usage Hours')}</h2>
             <span class="isp-text-xs isp-text-blue">{Lang::T('Last 30 days')}</span>
@@ -1186,7 +1186,7 @@
     </div>
 
     <!-- System Inventory -->
-    <div class="isp-card isp-padding-6 isp-rounded-lg">
+    <div class="card isp-card isp-padding-6 isp-rounded-lg">
         <div class="isp-flex isp-align-center isp-justify-between isp-margin-bottom-4">
             <h2 id="equipment-status-title" class="isp-text-lg isp-font-semibold">{Lang::T('System Inventory')}</h2>
             <div class="isp-flex isp-align-center isp-space-x-2">
@@ -2356,7 +2356,7 @@
                                         const iconBg = isSuccess ? 'rgba(72, 187, 120, 0.12)' : (isDanger ? 'rgba(245, 101, 101, 0.12)' : (isWarning ? 'rgba(237, 137, 54, 0.12)' : 'rgba(160, 174, 192, 0.12)'));
                                         const iconColor = isSuccess ? '#48bb78' : (isDanger ? '#f56565' : (isWarning ? '#ed8936' : '#718096'));
                                         return `
-                                            <div class="sys-service-card">
+                                            <div class="card sys-service-card">
                                                 <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;">
                                                     <div style="width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: ${iconBg}; color: ${iconColor};">
                                                         <i class="${svc.icon}" style="font-size: 14px;"></i>
