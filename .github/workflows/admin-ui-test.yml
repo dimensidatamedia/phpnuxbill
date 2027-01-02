@@ -38,7 +38,9 @@ jobs:
           grep -Fq 'name="csrf_token"' "$FILE"
           grep -Fq '>Sign in</button>' "$FILE"
           grep -Fq 'class="login-card"' "$FILE"
-          ! grep -Fq 'background-color:#7366FF' "$FILE"
+          grep -Fq 'background-color:#7366FF !important' "$FILE"
+          grep -Fq 'border-color:#7366FF !important' "$FILE"
+          grep -Fq 'color:#FFFFFF !important' "$FILE"
 
       - name: Check original template styles and local image paths
         shell: bash
