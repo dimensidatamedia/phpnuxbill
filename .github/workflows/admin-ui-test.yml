@@ -34,7 +34,7 @@ jobs:
           set -euo pipefail
           FILE="ui/ui_custom/admin/admin/login.tpl"
           test -s "$FILE"
-          grep -Fq 'action="{Text::url('"'admin/post'"')}"' "$FILE"
+          grep -Fq "action=\"{Text::url('admin/post')}\"" "$FILE"
           grep -Fq 'name="csrf_token"' "$FILE"
           grep -Fq 'background-color:#7366FF !important' "$FILE"
           grep -Fq 'border-color:#7366FF !important' "$FILE"
