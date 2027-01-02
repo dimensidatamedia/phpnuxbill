@@ -544,11 +544,6 @@
 <script src="{$app_url}/ui/ui_custom/admin/assets/js/notify/bootstrap-notify.min.js"></script>
 <script src="{$app_url}/ui/ui_custom/admin/assets/js/dashboard/default.js"></script>
 <script src="{$app_url}/ui/ui_custom/admin/assets/js/notify/index.js"></script>
-<script src="{$app_url}/ui/ui_custom/admin/assets/js/typeahead/handlebars.js"></script>
-<script src="{$app_url}/ui/ui_custom/admin/assets/js/typeahead/typeahead.bundle.js"></script>
-<script src="{$app_url}/ui/ui_custom/admin/assets/js/typeahead/typeahead.custom.js"></script>
-<script src="{$app_url}/ui/ui_custom/admin/assets/js/typeahead-search/handlebars.js"></script>
-<script src="{$app_url}/ui/ui_custom/admin/assets/js/typeahead-search/typeahead-custom.js"></script>
 <script src="{$app_url}/ui/ui_custom/admin/assets/js/height-equal.js"></script>
 <script src="{$app_url}/ui/ui_custom/admin/assets/js/animation/wow/wow.min.js"></script>
 <!-- Plugins JS Ends-->
