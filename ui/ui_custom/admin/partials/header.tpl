@@ -21,6 +21,6 @@
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/animate.css">
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/bootstrap.css">
 <link id="color" rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/color-1.css" media="screen">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/style.css?v=20270102-4">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/responsive.css?v=20270102-4">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/style.css?v=20270102-5">
+<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/responsive.css?v=20270102-5">
 </head>
