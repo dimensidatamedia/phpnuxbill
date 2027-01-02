@@ -68,6 +68,39 @@ jobs:
           grep -Fq 'assets/css/responsive.css' ui/ui_custom/admin/partials/header.tpl
           grep -Fq 'assets/images/logo/logo.png' ui/ui_custom/admin/admin/login.tpl
 
+
+      - name: Check dashboard data and Dimensi layout
+        shell: bash
+        run: |
+          set -euo pipefail
+          DASH="ui/ui_custom/admin/dashboard.tpl"
+          CSS="ui/ui_custom/admin/assets/css/style.css"
+          test -s "$DASH"
+          for marker in \
+            '{$c_all}' \
+            '{$u_act}' \
+            '{$online_users.total|default:0}' \
+            '{Lang::moneyFormat($imonth)}' \
+            '{Lang::moneyFormat($iday)}' \
+            'id="dashboard-raw-data"' \
+            'id="salesChart"' \
+            'id="equipmentChart"' \
+            'class="card isp-stat-card'
+          do
+            grep -Fq "$marker" "$DASH" || { echo "Missing dashboard marker: $marker"; exit 1; }
+          done
+          for selector in \
+            '.top-stats-grid {' \
+            '.dash-blocks {' \
+            '.sys-resource-grid {' \
+            '.sys-services-grid {' \
+            '.isp-flex {' \
+            '.isp-grid-cols-lg-3 {'
+          do
+            grep -Fq "$selector" "$CSS" || { echo "Missing dashboard style: $selector"; exit 1; }
+          done
+          php -r '$f=file_get_contents("ui/ui_custom/admin/dashboard.tpl"); if (substr_count($f, "{if") !== substr_count($f, "{/if}")) { fwrite(STDERR, "Unbalanced dashboard Smarty if blocks\\n"); exit(1); } echo "Dashboard template checks passed\\n";'
+
       - name: Check login template Smarty delimiters
         run: |
           php -r '$f=file_get_contents("ui/ui_custom/admin/admin/login.tpl"); if (substr_count($f, "{if") !== substr_count($f, "{/if}")) { fwrite(STDERR, "Unbalanced Smarty if blocks\\n"); exit(1); } if (substr_count($f, "{include") !== 3) { fwrite(STDERR, "Expected three shared partial includes\\n"); exit(1); } echo "Smarty template structure checks passed\\n";'
