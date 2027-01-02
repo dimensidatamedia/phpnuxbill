@@ -1,0 +1,59 @@
+name: Admin UI Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ui/ui_custom/admin/**'
+      - '.github/workflows/admin-ui-test.yml'
+  pull_request:
+    paths:
+      - 'ui/ui_custom/admin/**'
+      - '.github/workflows/admin-ui-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  admin-ui:
+    name: Validate admin login UI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: none
+
+      - name: Check login template and sign-in button colors
+        shell: bash
+        run: |
+          set -euo pipefail
+          FILE="ui/ui_custom/admin/admin/login.tpl"
+          test -s "$FILE"
+          grep -Fq 'action="{Text::url('"'admin/post'"')}"' "$FILE"
+          grep -Fq 'name="csrf_token"' "$FILE"
+          grep -Fq 'background-color:#7366FF !important' "$FILE"
+          grep -Fq 'border-color:#7366FF !important' "$FILE"
+          grep -Fq 'color:#FFFFFF !important' "$FILE"
+          grep -Fq '>Sign in</button>' "$FILE"
+
+      - name: Check required local login assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in \
+            ui/ui_custom/admin/assets/images/login_bg.jpg \
+            ui/ui_custom/admin/assets/images/logo.png \
+            ui/ui_custom/admin/assets/css/style.css \
+            ui/ui_custom/admin/assets/js/scrollbar/custom.js
+          do
+            test -s "$file" || { echo "Missing or empty asset: $file"; exit 1; }
+          done
+
+      - name: Check login template Smarty delimiters
+        run: |
+          php -r '$f=file_get_contents("ui/ui_custom/admin/admin/login.tpl"); if (substr_count($f, "{if") !== substr_count($f, "{/if}")) { fwrite(STDERR, "Unbalanced Smarty if blocks\n"); exit(1); } if (substr_count($f, "{include") !== 3) { fwrite(STDERR, "Expected three shared partial includes\n"); exit(1); } echo "Smarty template structure checks passed\n";'
