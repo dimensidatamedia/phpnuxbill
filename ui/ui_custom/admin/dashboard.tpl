@@ -85,6 +85,15 @@
 <!-- Stats Cards (100% Real Database Values) -->
 <div class="dash-block" data-block="stats" data-title="{Lang::T('Statistics')|escape}" style="order:{$dash_order['stats']|default:0}">
 <div class="top-stats-grid">
+<div class="dm-welcome-card">
+    <div class="dm-welcome-copy">
+        <h3>Welcome to {$_c['CompanyName']|default:'Dimensi'|escape}</h3>
+        <p>{Lang::T('Here is what is happening in your network today')}</p>
+        <a class="btn btn-outline-white" href="{Text::url('customers')}">{Lang::T('View Customers')}</a>
+    </div>
+    <img src="{$app_url}/ui/ui_custom/admin/assets/images/dashboard/cartoon.svg" alt="" class="dm-welcome-illustration">
+</div>
+
     <!-- Card 1: Total Customers -->
     <div class="card isp-stat-card isp-card isp-padding-6 isp-rounded-lg">
         <div class="isp-flex isp-align-center isp-justify-between">
@@ -195,6 +204,18 @@
             <div
                 class="isp-width-12 isp-height-12 isp-rounded-full isp-bg-yellow-light isp-flex isp-align-center isp-justify-center">
                 <i class="fas fa-coins isp-text-yellow"></i>
+            </div>
+        </div>
+    </div>
+    <div class="card isp-stat-card isp-card isp-padding-6 isp-rounded-lg dm-stat-expired">
+        <div class="isp-flex isp-align-center isp-justify-between">
+            <div>
+                <p class="isp-text-sm isp-font-medium isp-text-gray-dark">{Lang::T('Expired Customers')}</p>
+                <p class="isp-text-2xl isp-font-bold isp-margin-top-1">{$u_expired|default:0}</p>
+                <p class="isp-text-sm isp-text-red isp-margin-top-1">{Lang::T('Need renewal')}</p>
+            </div>
+            <div class="isp-width-12 isp-height-12 isp-rounded-full isp-bg-yellow-light isp-flex isp-align-center isp-justify-center">
+                <i class="fa fa-hourglass-end isp-text-yellow"></i>
             </div>
         </div>
     </div>
