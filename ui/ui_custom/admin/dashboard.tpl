@@ -540,7 +540,6 @@
 </div>
 {include file="admin/partials/scripts.tpl"}
 <!-- Plugins JS start-->
-<script src="{$app_url}/ui/ui_custom/admin/assets/js/clock.js"></script>
 <script src="{$app_url}/ui/ui_custom/admin/assets/js/chart/apex-chart/moment.min.js"></script>
 <script src="{$app_url}/ui/ui_custom/admin/assets/js/notify/bootstrap-notify.min.js"></script>
 <script src="{$app_url}/ui/ui_custom/admin/assets/js/dashboard/default.js"></script>
