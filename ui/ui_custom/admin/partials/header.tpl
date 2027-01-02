@@ -20,8 +20,7 @@
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/scrollbar.css">
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/animate.css">
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/vendors/bootstrap.css">
-<link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/color-1.css">
+<link id="color" rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/color-1.css" media="screen">
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/style.css">
 <link rel="stylesheet" href="{$app_url}/ui/ui_custom/admin/assets/css/responsive.css">
-<script src="{$app_url}/ui/ui_custom/admin/assets/js/chart/chartjs/chart.min.js"></script>
 </head>
