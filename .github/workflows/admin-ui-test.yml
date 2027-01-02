@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - 'ui/ui_custom/admin/**'
+      - 'system/controllers/dashboard.php'
       - '.github/workflows/admin-ui-test.yml'
   pull_request:
     paths:
       - 'ui/ui_custom/admin/**'
+      - 'system/controllers/dashboard.php'
       - '.github/workflows/admin-ui-test.yml'
 
 permissions:
@@ -100,6 +102,14 @@ jobs:
             grep -Fq "$selector" "$CSS" || { echo "Missing dashboard style: $selector"; exit 1; }
           done
           php -r '$f=file_get_contents("ui/ui_custom/admin/dashboard.tpl"); if (substr_count($f, "{if") !== substr_count($f, "{/if}")) { fwrite(STDERR, "Unbalanced dashboard Smarty if blocks\\n"); exit(1); } echo "Dashboard template checks passed\\n";'
+
+
+      - name: Check custom admin panel dashboard routing
+        shell: bash
+        run: |
+          set -euo pipefail
+          php -l system/controllers/dashboard.php
+          grep -Fq "if (is_dir(\$root_path . 'ui/ui_custom/admin'))" system/controllers/dashboard.php
 
       - name: Check login template Smarty delimiters
         run: |
