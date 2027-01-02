@@ -6,7 +6,7 @@
     {include file="admin/partials/sidebar.tpl"}
     <div class="page-body">
       {include file="admin/partials/breadcrumb.tpl"}
-      <div class="container-fluid dm-dashboard-content">
+      <div class="container-fluid">
 {if isset($dash_cards)}
 <div class="dash-toolbar">
     <a href="{Text::url('dashboard')}&refresh=1" class="dash-refresh" title="{Lang::T('Refresh Data')}"
@@ -16,10 +16,10 @@
     {include file="admin/dash-arrange.tpl" kind="blocks" btn="dash-refresh"}
 </div>
 
-<div class="dash-blocks">
+<div class="row widget-grid dash-blocks">
 <!-- Cron Monitor Status Alert Banner -->
 {if $can_view_system && !empty($system_status.cron)}
-<div class="dash-block" data-block="cron" data-title="{Lang::T('Cron status')|escape}" style="order:{$dash_order['cron']|default:0}">
+<div class="dash-block col-12" data-block="cron" data-title="{Lang::T('Cron status')|escape}" style="order:{$dash_order['cron']|default:0}">
 {if $system_status.cron.status == 'danger'}
 <div class="card isp-card isp-rounded-lg isp-padding-4 isp-margin-bottom-6"
     style="border-left: 4px solid #f56565; background: rgba(245, 101, 101, 0.08);">
@@ -82,152 +82,94 @@
 </div>
 {/if}
 
-<!-- Stats Cards (100% Real Database Values) -->
-<div class="dash-block" data-block="stats" data-title="{Lang::T('Statistics')|escape}" style="order:{$dash_order['stats']|default:0}">
-<div class="top-stats-grid">
-<div class="dm-welcome-card">
-    <div class="dm-welcome-copy">
-        <h3>Welcome to {$_c['CompanyName']|default:'Dimensi'|escape}</h3>
-        <p>{Lang::T('Here is what is happening in your network today')}</p>
-        <a class="btn btn-outline-white" href="{Text::url('customers')}">{Lang::T('View Customers')}</a>
-    </div>
-    <img src="{$app_url}/ui/ui_custom/admin/assets/images/dashboard/cartoon.svg" alt="" class="dm-welcome-illustration">
-</div>
-
-    <!-- Card 1: Total Customers -->
-    <div class="card isp-stat-card isp-card isp-padding-6 isp-rounded-lg">
-        <div class="isp-flex isp-align-center isp-justify-between">
-            <div id="total-customers-content">
-                <p class="isp-text-sm isp-font-medium isp-text-gray-dark">{Lang::T('Total Customers')}</p>
-                <p class="isp-text-2xl isp-font-bold isp-margin-top-1">{$c_all}</p>
-                <p
-                    class="isp-text-sm {if $c_percentage_change >= 0}isp-text-green{else}isp-text-red{/if} isp-margin-top-1 isp-flex isp-align-center">
-                    <i
-                        class="fas {if $c_percentage_change >= 0}fa-arrow-up{else}fa-arrow-down{/if} isp-margin-right-1"></i>
-                    {$c_percentage_change}% {Lang::T('from last month')}
-                </p>
+<!-- Dashboard overview: original Dimensi Admin Panel widget-grid structure -->
+<div class="dash-block col-12" data-block="stats" data-title="{Lang::T('Statistics')|escape}" style="order:{$dash_order['stats']|default:0}">
+  <div class="row widget-grid">
+    <div class="col-xxl-4 col-sm-6 box-col-6">
+      <div class="card profile-box">
+        <div class="card-body">
+          <div class="media">
+            <div class="media-body">
+              <div class="greeting-user">
+                <h4 class="f-w-600">Welcome to {$_c['CompanyName']|default:'Dimensi'|escape}</h4>
+                <p>{Lang::T('Here is what is happening in your network today')}</p>
+                <div class="whatsnew-btn"><a class="btn btn-outline-white" href="{Text::url('customers')}">{Lang::T('View Customers')}</a></div>
+              </div>
             </div>
-            <div
-                class="isp-width-12 isp-height-12 isp-rounded-full isp-bg-blue-light isp-flex isp-align-center isp-justify-center">
-                <i class="fa fa-users" style="color: #4299e1; font-size: 18px;"></i>
+            <div class="clockbox">
+              <svg id="clock" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+                <g id="face"><circle class="circle" cx="300" cy="300" r="253.9"></circle><path class="hour-marks" d="M300.5 94V61M506 300.5h32M300.5 506v33M94 300.5H60M411.3 107.8l7.9-13.8M493 190.2l13-7.4M492.1 411.4l16.5 9.5M411 492.3l8.9 15.3M189 492.3l-9.2 15.9M107.7 411L93 419.5M107.5 189.3l-17.1-9.9M188.1 108.2l-9-15.6"></path><circle class="mid-circle" cx="300" cy="300" r="16.2"></circle></g>
+                <g id="hour"><path class="hour-hand" d="M300.5 298V142"></path><circle class="sizing-box" cx="300" cy="300" r="253.9"></circle></g>
+                <g id="minute"><path class="minute-hand" d="M300.5 298V67"></path><circle class="sizing-box" cx="300" cy="300" r="253.9"></circle></g>
+                <g id="second"><path class="second-hand" d="M300.5 350V55"></path><circle class="sizing-box" cx="300" cy="300" r="253.9"></circle></g>
+              </svg>
+              <div class="badge f-10 p-0" id="txt"></div>
             </div>
+          </div>
+          <div class="cartoon"><img class="img-fluid" src="{$app_url}/ui/ui_custom/admin/assets/images/dashboard/cartoon.svg" alt="Welcome"></div>
         </div>
+      </div>
     </div>
 
-    <!-- Card 2: Active Connections -->
-    <div class="card isp-stat-card isp-card isp-padding-6 isp-rounded-lg">
-        <div class="isp-flex isp-align-center isp-justify-between">
-            <div id="active-connections-content">
-                <p class="isp-text-sm isp-font-medium isp-text-gray-dark">{Lang::T('Active Connections')}</p>
-                <p class="isp-text-2xl isp-font-bold isp-margin-top-1">{$u_act}</p>
-                <p class="isp-text-sm isp-text-green isp-margin-top-1 isp-flex isp-align-center">
-                    <i
-                        class="fas {if $c_percentage_change >= 0}fa-arrow-up{else}fa-arrow-down{/if} isp-margin-right-1"></i>
-                    {$u_act_pct}% {Lang::T('Active')} {if $u_expired > 0}• {$u_expired} {Lang::T('Expired')}{/if}
-                </p>
-            </div>
-            <div
-                class="isp-width-12 isp-height-12 isp-rounded-full isp-bg-green-light isp-flex isp-align-center isp-justify-center">
-                <i class="fas fa-wifi isp-text-green"></i>
-            </div>
+    <div class="col-xxl-auto col-xl-3 col-sm-6 box-col-6">
+      <div class="row">
+        <div class="col-xl-12">
+          <div class="card widget-1"><div class="card-body">
+            <div class="widget-content"><div class="widget-round secondary"><div class="bg-round"><i class="fa fa-users"></i></div></div><div><h4>{$c_all}</h4><span class="f-light">{Lang::T('Total Customers')}</span></div></div>
+            <div class="{if $c_percentage_change >= 0}font-secondary{else}font-danger{/if} f-w-500"><i class="icon-arrow-{if $c_percentage_change >= 0}up{else}down{/if} icon-rotate me-1"></i><span>{$c_percentage_change}%</span></div>
+          </div></div>
         </div>
+        <div class="col-xl-12">
+          <div class="card widget-1"><div class="card-body">
+            <div class="widget-content"><div class="widget-round primary"><div class="bg-round"><i class="fa fa-wifi"></i></div></div><div><h4>{$u_act}</h4><span class="f-light">{Lang::T('Active Connections')}</span></div></div>
+            <div class="font-primary f-w-500"><span>{$u_act_pct}% {Lang::T('Active')}</span></div>
+          </div></div>
+        </div>
+      </div>
     </div>
 
-    <!-- Card 3: Online Users (Live - Mikrotik API, Radius REST, Radius MySQL) -->
-    <div class="card isp-stat-card isp-card isp-padding-6 isp-rounded-lg">
-        <div class="isp-flex isp-align-center isp-justify-between">
-            <div id="online-users-content">
-                {* the dot is in the title's own line, so it sits on the text and the card keeps the other cards' spacing *}
-                <p class="isp-text-sm isp-font-medium isp-text-gray-dark">{Lang::T('Online Users')}
-                    <span class="live-dot-pulse" style="vertical-align: middle; margin-left: 4px;" title="{Lang::T('Live Online Real-time')}"></span></p>
-                <p class="isp-text-2xl isp-font-bold isp-margin-top-1" id="online-users-total">
-                    {$online_users.total|default:0}</p>
-                <div class="isp-margin-top-1 isp-flex isp-align-center" style="flex-wrap: wrap; gap: 4px;">
-                    <span class="badge"
-                        style="font-size: 10px; padding: 2px 5px; background: rgba(66, 153, 225, 0.12); color: #3182ce; font-weight: 600;"
-                        title="{Lang::T('Mikrotik API (Hotspot & PPPoE)')}">
-                        MT: <span id="online-users-mt">{$online_users.mikrotik|default:0}</span>
-                    </span>
-                    {if $online_users.radius_enabled}
-                    <span class="badge"
-                        style="font-size: 10px; padding: 2px 5px; background: rgba(72, 187, 120, 0.12); color: #38a169; font-weight: 600;"
-                        title="{Lang::T('Radius REST (rad_acct via radius.php)')}">
-                        REST: <span id="online-users-rest">{$online_users.rest|default:0}</span>
-                    </span>
-                    <span class="badge"
-                        style="font-size: 10px; padding: 2px 5px; background: rgba(159, 122, 234, 0.12); color: #805ad5; font-weight: 600;"
-                        title="{Lang::T('Radius FreeRADIUS (radacct)')}">
-                        SQL: <span id="online-users-mysql">{$online_users.mysql|default:0}</span>
-                    </span>
-                    {else}
-                    <span style="font-size: 10px; opacity: 0.65;">{Lang::T('API Live')}</span>
-                    {/if}
-                </div>
-            </div>
-            <div class="isp-width-12 isp-height-12 isp-rounded-full isp-bg-teal-light isp-flex isp-align-center isp-justify-center">
-                <i class="fa fa-signal isp-text-teal"></i>
-            </div>
+    <div class="col-xxl-auto col-xl-3 col-sm-6 box-col-6">
+      <div class="row">
+        <div class="col-xl-12">
+          <div class="card widget-1"><div class="card-body">
+            <div class="widget-content"><div class="widget-round warning"><div class="bg-round"><i class="fa fa-signal"></i></div></div><div><h4 id="online-users-total">{$online_users.total|default:0}</h4><span class="f-light">{Lang::T('Online Users')}</span></div></div>
+            <div class="font-warning f-w-500"><span>{Lang::T('Live')}</span></div>
+          </div></div>
         </div>
+        <div class="col-xl-12">
+          <div class="card widget-1"><div class="card-body">
+            <div class="widget-content"><div class="widget-round success"><div class="bg-round"><i class="fa fa-money"></i></div></div><div><h4>{Lang::moneyFormat($imonth)}</h4><span class="f-light">{Lang::T('Monthly Revenue')}</span></div></div>
+            <div class="{if $rev_percentage_change >= 0}font-success{else}font-danger{/if} f-w-500"><span>{$rev_percentage_change}%</span></div>
+          </div></div>
+        </div>
+      </div>
     </div>
 
-    <!-- Card 4: Monthly Revenue -->
-    <div class="card isp-stat-card isp-card isp-padding-6 isp-rounded-lg">
-        <div class="isp-flex isp-align-center isp-justify-between">
-            <div id="monthly-revenue-content">
-                <p class="isp-text-sm isp-font-medium isp-text-gray-dark">{Lang::T('Monthly Revenue')}</p>
-                <p class="isp-text-2xl isp-font-bold isp-margin-top-1">{Lang::moneyFormat($imonth)}</p>
-                <p
-                    class="isp-text-sm {if $rev_percentage_change >= 0}isp-text-green{else}isp-text-red{/if} isp-margin-top-1 isp-flex isp-align-center">
-                    <i
-                        class="fas {if $rev_percentage_change >= 0}fa-arrow-up{else}fa-arrow-down{/if} isp-margin-right-1"></i>
-                    {$rev_percentage_change}% {Lang::T('from last month')}
-                </p>
-            </div>
-            <div
-                class="isp-width-12 isp-height-12 isp-rounded-full isp-bg-purple-light isp-flex isp-align-center isp-justify-center">
-                <i class="fas fa-dollar-sign isp-text-purple"></i>
-            </div>
+    <div class="col-xxl-auto col-xl-12 col-sm-6 box-col-6">
+      <div class="row">
+        <div class="col-xxl-12 col-xl-6 box-col-12">
+          <div class="card widget-1 widget-with-chart"><div class="card-body">
+            <div><h4 class="mb-1">{Lang::moneyFormat($iday)}</h4><span class="f-light">{Lang::T('Today Sales')}</span><small class="d-block f-light">{$iday_count} {Lang::T('Transactions')}</small></div>
+            <div class="order-chart"><i class="fa fa-shopping-cart"></i></div>
+          </div></div>
         </div>
-    </div>
-
-    <!-- Card 5: Today Sales -->
-    <div class="card isp-stat-card isp-card isp-padding-6 isp-rounded-lg">
-        <div class="isp-flex isp-align-center isp-justify-between">
-            <div id="today-sales-content">
-                <p class="isp-text-sm isp-font-medium isp-text-gray-dark">{Lang::T('Today Sales')}</p>
-                <p class="isp-text-2xl isp-font-bold isp-margin-top-1">{Lang::moneyFormat($iday)}</p>
-                <p class="isp-text-sm isp-text-blue isp-margin-top-1 isp-flex isp-align-center">
-                    <i class="fas fa-receipt isp-margin-right-1"></i>
-                    {$iday_count} {Lang::T('Transactions')}
-                </p>
-            </div>
-            <div
-                class="isp-width-12 isp-height-12 isp-rounded-full isp-bg-yellow-light isp-flex isp-align-center isp-justify-center">
-                <i class="fas fa-coins isp-text-yellow"></i>
-            </div>
+        <div class="col-xxl-12 col-xl-6 box-col-12">
+          <div class="card widget-1 widget-with-chart"><div class="card-body">
+            <div><h4 class="mb-1">{$u_expired|default:0}</h4><span class="f-light">{Lang::T('Expired Customers')}</span></div>
+            <div class="profit-chart"><i class="fa fa-hourglass-end"></i></div>
+          </div></div>
         </div>
+      </div>
     </div>
-    <div class="card isp-stat-card isp-card isp-padding-6 isp-rounded-lg dm-stat-expired">
-        <div class="isp-flex isp-align-center isp-justify-between">
-            <div>
-                <p class="isp-text-sm isp-font-medium isp-text-gray-dark">{Lang::T('Expired Customers')}</p>
-                <p class="isp-text-2xl isp-font-bold isp-margin-top-1">{$u_expired|default:0}</p>
-                <p class="isp-text-sm isp-text-red isp-margin-top-1">{Lang::T('Need renewal')}</p>
-            </div>
-            <div class="isp-width-12 isp-height-12 isp-rounded-full isp-bg-yellow-light isp-flex isp-align-center isp-justify-center">
-                <i class="fa fa-hourglass-end isp-text-yellow"></i>
-            </div>
-        </div>
-    </div>
-</div>
+  </div>
 </div>
 {foreach $dash_cards as $c}
-<div class="dash-block" data-block="{$c.id|escape}" data-title="{$c.title|escape}" style="order:{$dash_order[$c.id]|default:0}">{$c.html}</div>
+<div class="dash-block col-12" data-block="{$c.id|escape}" data-title="{$c.title|escape}" style="order:{$dash_order[$c.id]|default:0}">{$c.html}</div>
 {/foreach}
 
 
 <!-- Dedicated Live Online Users Multi-Gateway Card (Bigger Card with Separate Columns) -->
-<div class="dash-block" data-block="online" data-title="{Lang::T('Online users')|escape}" style="order:{$dash_order['online']|default:0}">
+<div class="dash-block col-12" data-block="online" data-title="{Lang::T('Online users')|escape}" style="order:{$dash_order['online']|default:0}">
 <div class="card isp-card isp-padding-6 isp-rounded-lg isp-margin-bottom-6" id="card-online-users-multitech">
     <!-- Header -->
     <div
@@ -466,7 +408,7 @@
 </div>
 
 <!-- Main Charts Row -->
-<div class="dash-block" data-block="charts1" data-title="{Lang::T('Sales and customer growth')|escape}" style="order:{$dash_order['charts1']|default:0}">
+<div class="dash-block col-xxl-8 col-lg-12 box-col-12" data-block="charts1" data-title="{Lang::T('Sales and customer growth')|escape}" style="order:{$dash_order['charts1']|default:0}">
 <div class="isp-grid isp-grid-cols-1 isp-grid-cols-lg-2 isp-gap-6 isp-margin-bottom-6">
     <!-- Sales Report Chart -->
     <div class="card isp-card isp-padding-6 isp-rounded-lg">
@@ -509,7 +451,7 @@
 </div>
 
 <!-- Second Charts Row -->
-<div class="dash-block" data-block="charts2" data-title="{Lang::T('Network and transactions')|escape}" style="order:{$dash_order['charts2']|default:0}">
+<div class="dash-block col-xxl-4 col-xl-7 col-md-6 col-sm-5 box-col-6" data-block="charts2" data-title="{Lang::T('Network and transactions')|escape}" style="order:{$dash_order['charts2']|default:0}">
 <div class="isp-grid isp-grid-cols-1 isp-grid-cols-lg-2 isp-gap-6 isp-margin-bottom-6">
     <!-- Network Status Chart (Routers + Radius Server & NAS) -->
     <div class="card isp-card isp-padding-6 isp-rounded-lg">
@@ -842,7 +784,7 @@
 </div>
 
 <!-- Third Row with smaller charts -->
-<div class="dash-block" data-block="charts3" data-title="{Lang::T('Router, day and plan activity')|escape}" style="order:{$dash_order['charts3']|default:0}">
+<div class="dash-block col-xxl-4 col-md-6 box-col-6" data-block="charts3" data-title="{Lang::T('Router, day and plan activity')|escape}" style="order:{$dash_order['charts3']|default:0}">
 <div class="isp-grid isp-grid-cols-1 isp-grid-cols-md-2 isp-grid-cols-lg-3 isp-gap-6 isp-margin-bottom-6">
     <!-- Router Activity / Usage -->
     <div class="card isp-card isp-padding-6 isp-rounded-lg">
@@ -880,7 +822,7 @@
 </div>
 
 <!-- Fourth Row: Top Selling Plans & Hourly Activity -->
-<div class="dash-block" data-block="charts4" data-title="{Lang::T('Top plans and hourly activity')|escape}" style="order:{$dash_order['charts4']|default:0}">
+<div class="dash-block col-xxl-4 col-md-6 box-col-6" data-block="charts4" data-title="{Lang::T('Top plans and hourly activity')|escape}" style="order:{$dash_order['charts4']|default:0}">
 <div class="isp-grid isp-grid-cols-1 isp-grid-cols-lg-2 isp-gap-6 isp-margin-bottom-6">
     <!-- Top Selling Plans -->
     <div class="card isp-card isp-padding-6 isp-rounded-lg">
@@ -916,7 +858,7 @@
 </div>
 
 <!-- Fifth Row: Peak Usage & System Inventory -->
-<div class="dash-block" data-block="charts5" data-title="{Lang::T('Peak usage and inventory')|escape}" style="order:{$dash_order['charts5']|default:0}">
+<div class="dash-block col-xxl-4 col-md-6 box-col-6" data-block="charts5" data-title="{Lang::T('Peak usage and inventory')|escape}" style="order:{$dash_order['charts5']|default:0}">
 <div class="isp-grid isp-grid-cols-1 isp-grid-cols-lg-2 isp-gap-6">
     <!-- Peak Usage Hours (3-Hour Blocks) -->
     <div class="card isp-card isp-padding-6 isp-rounded-lg">
