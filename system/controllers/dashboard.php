@@ -136,7 +136,7 @@ $ui->assign('start_date', $start_date);
 $ui->assign('current_date', $current_date);
 
 
-if ($config['dashboard_type'] === 'dynamic') {
+if (is_dir($root_path . 'ui/ui_custom/admin')) {
 
     if (class_exists('RedisCache') && RedisCache::isDashboardCacheEnabled()) {
         $data = RedisCache::remember('dash:metrics_dynamic', RedisCache::getDashboardTTL(), [RedisCache::class, 'calculateDynamicDashboard']);
